@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["sh", "/entrypoint.sh"]           # ← montaremos este script
+    environment:
+      DJANGO_DEBUG: "1"
+      ALLOWED_HOSTS: "*"                           # útil en Codespaces
+    # Evita problemas de permisos en Linux/Codespaces
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./backend/app:/code                        # código del proyecto
+      - ./backend/entrypoint.sh:/entrypoint.sh:ro  # script de arranque
+    ports:
+      - "8000:8000"
